@@ -1,5 +1,7 @@
 # Dock Drawers
 
+[![CI](https://github.com/otAAAh/dock-drawers/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/otAAAh/dock-drawers/actions/workflows/ci.yml)
+
 App groups for the Ubuntu Dock: one icon, several apps.
 
 ![A group popup next to the Ubuntu Dock](docs/screenshot.png)

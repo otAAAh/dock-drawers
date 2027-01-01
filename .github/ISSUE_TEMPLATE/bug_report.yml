@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: |
+        Output of this command:
+        ```
+        lsb_release -ds; gnome-shell --version; echo $XDG_SESSION_TYPE; gnome-extensions info dock-drawers@otaaah.github.io
+        ```
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Output of this command, run right after the problem occurred. Please remove
+        anything private first.
+        ```
+        journalctl --user -b -o cat _COMM=gnome-shell | grep -B 8 -A 8 dock-drawers | tail -n 80
+        ```
+      render: text
+  - type: input
+    id: extensions
+    attributes:
+      label: Other enabled extensions
+      description: Output of `gnome-extensions list --enabled`

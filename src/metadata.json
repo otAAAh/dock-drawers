@@ -1,0 +1,8 @@
+{
+  "uuid": "dock-drawers@otaaah.github.io",
+  "name": "Dock Drawers",
+  "description": "App groups for the Ubuntu Dock. Hover a group to open a popup with its apps, sort them by drag and drop, and keep their windows attached to the group icon.",
+  "shell-version": ["46"],
+  "gettext-domain": "dock-drawers",
+  "url": "https://github.com/otAAAh/dock-drawers"
+}

@@ -1,0 +1,14 @@
+.dock-group-tile { border-radius: 12px; padding: 6px; }
+.dock-group-tile:hover, .dock-group-tile:focus { background-color: rgba(128, 128, 128, 0.25); }
+.dock-group-tile-label { font-size: 9pt; text-align: center; }
+.dock-group-cell-active { background-color: rgba(255, 255, 255, 0.28); border-radius: 6px; }
+.dock-group-tile .dock-group-cell-active { background-color: rgba(233, 84, 32, 0.25); border-radius: 10px; }
+.dock-group-dot { background-color: #e95420; border-radius: 3px; }
+.dock-group-header { spacing: 6px; padding: 0 6px 6px 6px; min-width: 184px; }
+.dock-group-title { font-weight: bold; }
+.dock-group-button { border-radius: 99px; padding: 6px; }
+.dock-group-button:hover, .dock-group-button:focus { background-color: rgba(128, 128, 128, 0.25); }
+.dock-group-button StIcon { icon-size: 16px; }
+.dock-group-remove { border-radius: 99px; padding: 3px; background-color: #e95420; color: white; }
+.dock-group-remove:hover { background-color: #c7411b; }
+.dock-group-remove StIcon { icon-size: 12px; }

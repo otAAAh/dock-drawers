@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dock-drawers\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "New Group"
+msgstr "Neue Gruppe"
+
+msgid "Creating group"
+msgstr "Gruppe wird angelegt"
+
+msgid "It will appear in the dock in a few seconds."
+msgstr "Sie erscheint in wenigen Sekunden im Dock."
+
+msgid "Edit Group"
+msgstr "Gruppe bearbeiten"
+
+msgid "Delete Group"
+msgstr "Gruppe löschen"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Add Group"
+msgstr "Gruppe hinzufügen"
+
+#, javascript-format
+msgid "Remove %s"
+msgstr "%s entfernen"

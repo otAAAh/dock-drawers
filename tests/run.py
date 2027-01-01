@@ -261,6 +261,17 @@ def test_disable_restores_dock(s: Shell):
     s.wait("icon('group-large').height > icon('group-small').height")
 
 
+def test_disable_while_editing(s: Shell):
+    """Disabling closes an open editor, and everything works after enabling again."""
+    s.edit("group-small")
+    s.eval(f"Main.extensionManager.disableExtension('{UUID}')")
+    s.wait("Main.modalCount", 0)
+    s.wait("menu('group-small')?.isOpen ?? false", False)
+    s.eval(f"Main.extensionManager.enableExtension('{UUID}')")
+    s.wait("icon('group-large').height > icon('group-small').height")
+    s.edit("group-small")
+
+
 TESTS = {name[5:]: func for name, func in list(globals().items()) if name.startswith("test_")}
 
 

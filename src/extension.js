@@ -96,6 +96,7 @@ export default class DockDrawersExtension extends Extension {
         this._dockManager = null;
         this._shimmed = new Set();
         this._highlighted = null;
+        this._laterIds = new Set();
 
         this._loadGroups();
         this._appSystem.connectObject(
@@ -131,6 +132,8 @@ export default class DockDrawersExtension extends Extension {
         this._patchId = 0;
         this._cancelHoverOpen();
         this._closeHoverMenu();
+        this._laterIds.forEach(id => global.compositor.get_laters().remove(id));
+        this._laterIds = null;
         DND.removeDragMonitor(this._dragMonitor);
         this._highlight(null);
         const icons = this._groupIcons();
@@ -152,12 +155,15 @@ export default class DockDrawersExtension extends Extension {
         this._newGroupTimerId = 0;
         for (const dash of this._shimmed) {
             dash._appSystem = this._appSystem;
-            dash.disconnect(dash._dockGroupPressId);
+            dash.disconnectObject(this);
+            dash.reactive = dash._dockGroupWasReactive;
+            delete dash._dockGroupWasReactive;
         }
         this._dashes().forEach(dash => dash._queueRedisplay());
         icons.forEach(icon => icon._updateWindows());
         this._dragMonitor = null;
         this._shimmed = null;
+        this._watched = null;
         this._dockManager = null;
         this._iconProto = null;
         this._dashProto = null;
@@ -370,7 +376,7 @@ export default class DockDrawersExtension extends Extension {
                 },
             };
             this._shimmed.add(dash);
-            dash.connect('destroy', () => this._shimmed?.delete(dash));
+            dash.connectObject('destroy', () => this._shimmed.delete(dash), this);
             this._patchDash(dash);
             this._enableDockMenu(dash);
         }
@@ -531,8 +537,11 @@ export default class DockDrawersExtension extends Extension {
         delete appIcon._dockGroupStyleId;
         appIcon.disconnect(appIcon._dockGroupHoverId);
         delete appIcon._dockGroupHoverId;
+        appIcon.disconnect(appIcon._dockGroupDestroyId);
+        delete appIcon._dockGroupDestroyId;
         delete appIcon._menuManager._onMenuOpenState;
         if (appIcon._menu) {
+            appIcon._menu.close();
             delete appIcon._menu._rebuildMenu;
             delete appIcon._menu.update;
             appIcon._menu.disconnect(appIcon._menu._dockGroupCloseId);
@@ -569,7 +578,7 @@ export default class DockDrawersExtension extends Extension {
                 return GLib.SOURCE_REMOVE;
             });
         });
-        appIcon.connect('destroy', () => this._cancelHoverOpen());
+        appIcon._dockGroupDestroyId = appIcon.connect('destroy', () => this._cancelHoverOpen());
     }
 
     _cancelHoverOpen() {
@@ -659,11 +668,12 @@ export default class DockDrawersExtension extends Extension {
     }
 
     _later(callback) {
-        global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
-            if (this._groups)
-                callback();
+        const id = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._laterIds.delete(id);
+            callback();
             return GLib.SOURCE_REMOVE;
         });
+        this._laterIds.add(id);
     }
 
     // Editing needs the keyboard, so the popup is opened again with an input grab.
@@ -933,8 +943,9 @@ export default class DockDrawersExtension extends Extension {
 
     // Right click on a free spot of the dock.
     _enableDockMenu(dash) {
+        dash._dockGroupWasReactive ??= dash.reactive;
         dash.reactive = true;
-        dash._dockGroupPressId = dash.connect('button-press-event', (_actor, event) => {
+        dash.connectObject('button-press-event', (_actor, event) => {
             if (event.get_button() !== 3)
                 return Clutter.EVENT_PROPAGATE;
             this._dockMenu?.destroy();
@@ -950,7 +961,7 @@ export default class DockDrawersExtension extends Extension {
             this._dockMenu = menu;
             menu.open();
             return Clutter.EVENT_STOP;
-        });
+        }, this);
     }
 
     // Accepts items dragged out of a group menu on the dock itself.
@@ -984,11 +995,9 @@ export default class DockDrawersExtension extends Extension {
     // The drag source may be destroyed by the change, so wait until the drag is over.
     _afterDrop(source, callback) {
         const menu = source.dockGroupMenu;
-        global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+        this._later(() => {
             menu?.close();
-            if (this._groups)
-                callback();
-            return GLib.SOURCE_REMOVE;
+            callback();
         });
     }
 

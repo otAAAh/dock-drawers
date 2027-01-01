@@ -21,8 +21,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
             dbus-daemon gettext gir1.2-gtk-4.0 gjs gnome-shell \
-            gnome-shell-extension-ubuntu-dock libgl1-mesa-dri libgtk-3-bin \
-            yaru-theme-gnome-shell yaru-theme-icon
+            gnome-shell-extension-ubuntu-dock gvfs libgl1-mesa-dri libgtk-3-bin \
+            nautilus yaru-theme-gnome-shell yaru-theme-icon
       - name: Build the package
         run: make pack
       - name: Run the end-to-end tests

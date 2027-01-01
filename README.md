@@ -61,7 +61,7 @@ make test      # end-to-end tests in isolated headless GNOME sessions
 tests/run.py drag_into_group   # a single test
 ```
 
-The tests need the Ubuntu Dock, `gjs` and GTK 4. They do not touch the running session.
+The tests need a standard Ubuntu desktop (Ubuntu Dock, Files) plus `gjs` and GTK 4. They do not touch the running session.
 
 Dock Drawers patches internal classes of the Ubuntu Dock, so updates of the dock or of
 GNOME Shell can break it. Translations live in `po/`.

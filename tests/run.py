@@ -335,10 +335,14 @@ def run_session(name: str) -> int:
     finally:
         shell.terminate()
         shell.wait(10)
-    errors = [line for line in log.read_text().splitlines() if UUID in line]
-    if errors:
-        (home / "failure").write_text("errors in the shell log:\n" + "\n".join(errors[:10]))
-    return 1 if errors else 0
+    # The message of an error precedes the stack trace that names the extension.
+    lines = log.read_text().splitlines()
+    first = next((i for i, line in enumerate(lines) if UUID in line), None)
+    if first is None:
+        return 0
+    (home / "failure").write_text(
+        "error in the shell log:\n" + "\n".join(lines[max(0, first - 6):first + 6]))
+    return 1
 
 
 def run_test(name: str) -> tuple[str, bool, str, float]:
